@@ -1,0 +1,108 @@
+===============================================================
+ESP32 SERVO DEGREE API
+===============================================================
+
+The Android GOD MODE slider calls:
+
+http://192.168.4.1/api/servo?angle=90
+
+
+ADD THIS ROUTE inside your ESP32 setup() where other server.on()
+routes are defined:
+
+
+server.on("/api/servo", HTTP_GET, []() {
+
+  if (!server.hasArg("angle")) {
+
+    server.send(
+      400,
+      "application/json",
+      "{\"ok\":false,\"error\":\"angle required\"}"
+    );
+
+    return;
+  }
+
+
+  int angle =
+    server.arg("angle").toInt();
+
+
+  angle =
+    constrain(
+      angle,
+      0,
+      180
+    );
+
+
+  // Optional:
+  // Allow servo precision movement only in MANUAL mode.
+  //
+  // If your mode variable is available, add:
+  //
+  // if (currentMode != "manual") {
+  //   server.send(
+  //     403,
+  //     "application/json",
+  //     "{\"ok\":false,\"error\":\"manual mode required\"}"
+  //   );
+  //   return;
+  // }
+
+
+  wiperServo.write(angle);
+
+
+  String json =
+    "{\"ok\":true,\"angle\":" +
+    String(angle) +
+    "}";
+
+
+  server.send(
+    200,
+    "application/json",
+    json
+  );
+
+});
+
+
+IMPORTANT:
+
+Your /api/data JSON should preferably contain:
+
+"servo": currentServoAngle
+
+Example:
+
+{
+  "voltage": 18.5,
+  "current": 1.8,
+  "power": 33.3,
+  "dust": 42,
+  "servo": 90,
+  "threshold": 55,
+  "relay": false,
+  "cleaning": false,
+  "mode": "manual"
+}
+
+
+For best implementation also maintain:
+
+int currentServoAngle = 90;
+
+Then when moving the servo:
+
+currentServoAngle = angle;
+wiperServo.write(currentServoAngle);
+
+And return:
+
+"servo": currentServoAngle
+
+inside /api/data.
+===============================================================

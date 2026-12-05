@@ -1,0 +1,159 @@
+SOLAR HEALTH APP - ESP32 REQUIREMENTS
+====================================
+
+The Android app uses the existing ESP32 AP:
+
+SSID:
+SolarHealth
+
+Expected base URL:
+
+http://192.168.4.1
+
+
+REQUIRED ENDPOINT
+=================
+
+GET /api/data
+
+
+Recommended JSON:
+
+{
+  "voltage": 18.5,
+  "current": 1.7,
+  "power": 31.45,
+  "dust": 34,
+  "ldr1": 75,
+  "ldr2": 72,
+  "servo": 90,
+  "threshold": 55,
+  "relay": false,
+  "cleaning": false,
+  "mode": "auto"
+}
+
+
+OPTIONAL HOUSEHOLD LOAD
+=======================
+
+If a second current sensor / energy meter measures
+household consumption, also send:
+
+"houseLoadW": 650
+
+The AI module automatically prefers that actual value.
+
+If houseLoadW is not available, the user enters the
+household load manually in the AI Energy tab.
+
+
+CONTROL ENDPOINTS
+=================
+
+/api/mode?value=auto
+
+/api/mode?value=manual
+
+/api/relay?state=1
+
+/api/relay?state=0
+
+/api/wipe
+
+/api/threshold?value=55
+
+/api/servo?angle=90
+
+
+SERVO ENDPOINT
+==============
+
+If not already present in ESP32:
+
+server.on("/api/servo", HTTP_GET, []() {
+
+  if (!server.hasArg("angle")) {
+
+    server.send(
+      400,
+      "application/json",
+      "{\"ok\":false}"
+    );
+
+    return;
+  }
+
+  int angle =
+    constrain(
+      server.arg("angle").toInt(),
+      0,
+      180
+    );
+
+  wiperServo.write(angle);
+
+  currentServoAngle = angle;
+
+  server.send(
+    200,
+    "application/json",
+    "{\"ok\":true,\"angle\":" +
+    String(angle) +
+    "}"
+  );
+});
+
+
+FAULT DETECTION
+===============
+
+The Android app currently detects faults inferable from:
+
+1. Panel voltage
+2. Panel current
+3. Output power
+4. LDR / sunlight
+5. Dust
+6. Communication availability
+
+Examples:
+
+- sunlight exists but voltage collapses
+- voltage exists but current becomes nearly zero
+- over-voltage
+- critical dust / panel soiling
+- severe LDR imbalance / partial shading
+- controller communication loss
+
+Thresholds can be changed in:
+
+AppConfig.java
+
+
+SMS
+===
+
+Fault SMS requires:
+
+- SIM capable Android phone
+- SMS balance / carrier service
+- SEND_SMS permission granted
+- one or more contacts added in Contacts tab
+
+
+AI
+==
+
+The AI module runs locally.
+
+Model:
+
+Adaptive exponentially weighted prediction
++
+Linear regression trend model
+
+No Firebase.
+No Internet.
+No external AI API.
+No cloud dependency.
