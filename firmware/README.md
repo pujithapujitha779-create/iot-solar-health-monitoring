@@ -1,2 +1,1 @@
-Put your ESP32 Arduino sketch (.ino) here.
-It must serve the endpoints listed in the main README and in `docs/`.
+ESP32 Arduino code (HwCode.ino) that reads the solar panel sensors and serves the data over Wi-Fi to the Android app.
