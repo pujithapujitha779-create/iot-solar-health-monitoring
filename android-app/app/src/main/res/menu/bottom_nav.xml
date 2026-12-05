@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/navHome"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/navControl"
+        android:icon="@drawable/ic_control"
+        android:title="Control" />
+
+    <item
+        android:id="@+id/navAi"
+        android:icon="@drawable/ic_ai"
+        android:title="AI" />
+
+    <item
+        android:id="@+id/navContacts"
+        android:icon="@drawable/ic_contacts"
+        android:title="Contacts" />
+
+    <item
+        android:id="@+id/navSettings"
+        android:icon="@drawable/ic_settings"
+        android:title="More" />
+
+</menu>

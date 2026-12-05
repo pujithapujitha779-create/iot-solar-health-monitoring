@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F4F7FA</color>
+    <color name="bg2">#EAF0F5</color>
+    <color name="background_accent">#F9FBFD</color>
+
+    <color name="surface_card">#FFFFFFFF</color>
+    <color name="surface_card_alt">#FFF3F6F9</color>
+    <color name="surface_border">#FFD7E0E7</color>
+    <color name="surface_border_active">#FF7FCFAE</color>
+
+    <color name="glass">#FFFFFFFF</color>
+    <color name="glassStrong">#FFF0F4F7</color>
+    <color name="glassBorder">#FFD7E0E7</color>
+
+    <color name="green">#087D57</color>
+    <color name="greenDark">#055B40</color>
+    <color name="cyan">#0877AF</color>
+    <color name="violet">#7252BE</color>
+    <color name="orange">#A55A00</color>
+    <color name="red">#B9364B</color>
+
+    <color name="text">#14212B</color>
+    <color name="text2">#536572</color>
+    <color name="text3">#71818C</color>
+    <color name="navOff">#647681</color>
+    <color name="divider">#FFDCE4EA</color>
+</resources>
